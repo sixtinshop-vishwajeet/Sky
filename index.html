@@ -1,0 +1,503 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>SKY LIBRARY & Self Study Hall | 24/7 Library in Varanasi</title>
+<meta name="description" content="SKY Library and Self Study Hall, Sankat Mochan Road, Varanasi. Enjoy personal study desks, high-speed internet, AC hall, lockers, book rentals and more. Open 24 hours.">
+<meta name="keywords" content="SKY Library Varanasi, Self Study Hall Varanasi, 24 Hours Library, Library Sankat Mochan, Study Hall Varanasi">
+<meta name="theme-color" content="#091526">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --bg:#091526;
+ --panel:#102238;
+ --cyan:#43d7f5;
+ --white:#f3f9ff;
+ --muted:#9cb0c4;
+ --line:rgba(255,255,255,.10);
+ --dark:#07111f;
+}
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+button{font:inherit}
+
+#loader{
+ position:fixed;inset:0;z-index:9999;background:#07111f;
+ display:flex;align-items:center;justify-content:center;flex-direction:column;gap:20px;
+ transition:.7s;
+}
+#loader.hide{opacity:0;visibility:hidden}
+.loader-logo{font-family:'Space Grotesk';font-size:42px;font-weight:700;letter-spacing:8px}
+.loader-logo span{color:var(--cyan)}
+.loader-bar{width:150px;height:2px;background:#263d55;overflow:hidden}
+.loader-bar:after{content:"";display:block;width:50%;height:100%;background:var(--cyan);animation:loading 1s infinite}
+@keyframes loading{from{transform:translateX(-100%)}to{transform:translateX(220%)}}
+
+nav{
+ position:fixed;top:0;left:0;width:100%;z-index:1000;
+ display:flex;justify-content:space-between;align-items:center;
+ padding:20px 7%;background:rgba(9,21,38,.85);
+ backdrop-filter:blur(18px);border-bottom:1px solid var(--line);
+}
+.logo{font-family:'Space Grotesk';font-weight:700;font-size:22px;letter-spacing:2px}
+.logo span{color:var(--cyan)}
+.logo small{display:block;font-size:8px;letter-spacing:3px;color:var(--muted);margin-top:3px}
+.nav-links{display:flex;gap:28px;align-items:center;font-size:12px;font-weight:600}
+.nav-links a{transition:.3s}
+.nav-links a:hover{color:var(--cyan)}
+.nav-cta{padding:12px 20px;border:1px solid var(--cyan);color:var(--cyan)}
+.nav-cta:hover{background:var(--cyan);color:var(--dark)}
+.menu{display:none;background:none;border:0;color:white;font-size:26px;cursor:pointer}
+
+.hero{
+ min-height:100vh;position:relative;display:flex;align-items:center;
+ padding:150px 9% 110px;overflow:hidden;
+ background:
+ linear-gradient(90deg,rgba(7,17,31,.97),rgba(7,17,31,.80) 50%,rgba(7,17,31,.25)),
+ linear-gradient(0deg,#091526,transparent 40%),
+ url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=2000&q=90') center/cover;
+}
+.hero:after{
+ content:"";position:absolute;width:450px;height:450px;
+ right:8%;top:25%;border:1px solid #43d7f530;border-radius:50%;
+ box-shadow:0 0 100px #43d7f510,inset 0 0 80px #43d7f510;
+ animation:glow 5s infinite alternate;
+}
+@keyframes glow{from{transform:scale(.9);opacity:.4}to{transform:scale(1.1);opacity:1}}
+.hero-content{max-width:780px;position:relative;z-index:2;animation:up 1.2s ease}
+.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:5px;font-weight:700;margin-bottom:25px}
+.hero h1{font-family:'Space Grotesk';font-size:clamp(55px,8vw,100px);line-height:1.05;letter-spacing:-4px}
+.hero h1 span{color:var(--cyan)}
+.hero-description{color:#b0c2d2;line-height:1.9;font-size:15px;max-width:520px;margin:25px 0 35px}
+.actions{display:flex;gap:15px;flex-wrap:wrap}
+.btn{padding:16px 25px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;letter-spacing:1px;transition:.3s}
+.btn-primary{background:var(--cyan);color:#071526}
+.btn-primary:hover{background:white;transform:translateY(-4px);box-shadow:0 10px 35px #43d7f540}
+.btn-outline{border:1px solid #ffffff60;color:white}
+.btn-outline:hover{border-color:var(--cyan);color:var(--cyan)}
+.hero-bottom{position:absolute;bottom:35px;left:9%;right:9%;display:flex;justify-content:space-between;font-size:10px;letter-spacing:3px;color:#a7bbce}
+
+section{padding:105px 9%}
+.label{font-size:10px;letter-spacing:5px;color:var(--cyan);font-weight:800;margin-bottom:18px}
+.heading{font-family:'Space Grotesk';font-size:clamp(35px,5vw,58px);line-height:1.16;letter-spacing:-2px}
+.heading span{color:var(--cyan)}
+.description{color:var(--muted);font-size:14px;line-height:1.9;max-width:570px;margin-top:20px}
+
+.about{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:75px}
+.about-image{position:relative}
+.about-image img{width:100%;height:470px;object-fit:cover;border-radius:3px}
+.about-tag{position:absolute;bottom:20px;left:-20px;background:var(--cyan);color:#071526;padding:17px 23px;font-size:11px;font-weight:800;letter-spacing:2px}
+.about-content p{font-size:14px;color:var(--muted);line-height:2;margin-top:20px}
+.about-points{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:35px}
+.point{border-left:2px solid var(--cyan);padding-left:15px}
+.point strong{font-size:13px;display:block}
+.point small{font-size:11px;color:var(--muted);display:block;margin-top:7px}
+
+.stats{background:#102238;display:grid;grid-template-columns:repeat(4,1fr);padding:45px 9%;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat{text-align:center;border-right:1px solid var(--line)}
+.stat:last-child{border:0}
+.stat h3{font-family:'Space Grotesk';font-size:39px;color:var(--cyan)}
+.stat p{font-size:10px;letter-spacing:2px;color:var(--muted);margin-top:8px}
+
+.facilities{background:#0c1b2e}
+.facility-heading{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:45px}
+.facility-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.facility-card{
+ background:linear-gradient(145deg,#122940,#0e2033);
+ border:1px solid var(--line);padding:29px;position:relative;overflow:hidden;transition:.4s;
+}
+.facility-card:after{
+ content:"";position:absolute;width:110px;height:110px;border:1px solid #43d7f520;
+ border-radius:50%;right:-50px;bottom:-50px;transition:.4s;
+}
+.facility-card:hover{border-color:var(--cyan);transform:translateY(-7px)}
+.facility-card:hover:after{transform:scale(1.7)}
+.facility-icon{font-size:29px;margin-bottom:22px;display:block}
+.facility-card h3{font-size:17px;margin-bottom:12px}
+.facility-card p{font-size:12px;line-height:1.9;color:var(--muted)}
+
+.gallery-heading{margin-bottom:40px}
+.gallery-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:220px 220px;gap:13px}
+.gallery-grid img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.gallery-grid img:hover{filter:brightness(.7);transform:scale(1.02)}
+.gallery-grid .tall{grid-row:span 2}
+.gallery-note{font-size:10px;color:var(--muted);margin-top:14px}
+
+.experience{
+ background:linear-gradient(120deg,#102a41,#0a1728);
+ display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:55px;
+}
+.experience img{width:100%;height:390px;object-fit:cover}
+.experience-points{margin-top:30px;display:grid;gap:18px}
+.exp-item{display:flex;gap:15px;align-items:center}
+.exp-item span{font-size:22px;color:var(--cyan)}
+.exp-item strong{font-size:13px;display:block}
+.exp-item small{font-size:11px;color:var(--muted);display:block;margin-top:5px}
+
+.reviews{background:#0c1b2e}
+.review-heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:40px;gap:25px}
+.rating{font-family:'Space Grotesk';font-size:55px;color:var(--cyan)}
+.rating small{display:block;font-family:'DM Sans';font-size:11px;color:var(--muted)}
+.stars{color:#f4c56d;letter-spacing:3px}
+.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.review-card{background:#12263b;border:1px solid var(--line);padding:28px;transition:.3s}
+.review-card:hover{border-color:var(--cyan);transform:translateY(-6px)}
+.review-card h3{font-size:16px;margin:18px 0 10px}
+.review-card p{font-size:12px;color:var(--muted);line-height:1.8}
+.review-card small{display:block;color:var(--cyan);font-size:10px;margin-top:18px}
+
+.location{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+.details{margin-top:30px}
+.detail{display:flex;gap:17px;padding:17px 0;border-bottom:1px solid var(--line)}
+.detail-icon{font-size:21px;color:var(--cyan)}
+.detail strong{font-size:11px;letter-spacing:1px}
+.detail p{font-size:13px;color:var(--muted);line-height:1.8;margin-top:7px}
+.map{width:100%;height:420px;border:1px solid var(--line);filter:grayscale(.8) invert(.9) contrast(.85);transition:.3s}
+.map:hover{filter:none}
+
+.cta{text-align:center;background:linear-gradient(120deg,#102c43,#0b1b2c);padding:85px 9%}
+.cta p{font-size:14px;color:var(--muted);margin:20px 0 30px}
+
+footer{background:#06101d;border-top:1px solid var(--line);padding:40px 9%;display:flex;justify-content:space-between;align-items:center;gap:25px;flex-wrap:wrap}
+.footer-logo{font-family:'Space Grotesk';font-size:25px;font-weight:700}
+.footer-logo span{color:var(--cyan)}
+footer p{font-size:10px;line-height:1.9;color:var(--muted)}
+
+.reveal{opacity:0;transform:translateY(35px);transition:.8s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@keyframes up{from{opacity:0;transform:translateY(35px)}to{opacity:1;transform:translateY(0)}}
+
+@media(max-width:900px){
+ .nav-links{display:none;position:absolute;top:75px;left:0;width:100%;padding:30px;background:#102238;flex-direction:column}
+ .nav-links.active{display:flex}
+ .menu{display:block}
+ .about,.experience,.location{grid-template-columns:1fr}
+ .facility-grid{grid-template-columns:1fr 1fr}
+ .review-grid{grid-template-columns:1fr 1fr}
+ .experience img{height:320px}
+}
+@media(max-width:600px){
+ nav{padding:15px 5%}
+ section{padding:75px 6%}
+ .hero{padding:130px 6% 100px}
+ .hero h1{font-size:56px;letter-spacing:-2px}
+ .hero-bottom{left:6%;right:6%;font-size:8px}
+ .about-image img{height:340px}
+ .about-tag{left:0}
+ .facility-heading,.review-heading{display:block}
+ .facility-grid,.review-grid{grid-template-columns:1fr}
+ .stats{grid-template-columns:1fr 1fr;gap:30px}
+ .stat:nth-child(2){border:0}
+ .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:170px 170px 170px}
+ .gallery-grid .tall{grid-row:span 2}
+ .map{height:320px}
+ footer{padding:35px 6%}
+}
+</style>
+</head>
+
+<body>
+
+<div id="loader">
+ <div class="loader-logo">SKY<span>.</span></div>
+ <div class="loader-bar"></div>
+ <p style="font-size:9px;letter-spacing:4px;color:#9cb0c4">YOUR SPACE TO ACHIEVE</p>
+</div>
+
+<nav>
+ <a class="logo" href="#home">SKY<span>.</span> LIBRARY<small>SELF STUDY HALL</small></a>
+ <div class="nav-links" id="navLinks">
+  <a href="#home">Home</a>
+  <a href="#about">About</a>
+  <a href="#facilities">Facilities</a>
+  <a href="#gallery">Gallery</a>
+  <a href="#reviews">Reviews</a>
+  <a href="#location">Location</a>
+  <a class="nav-cta" href="tel:09721303797">CONTACT ↗</a>
+ </div>
+ <button class="menu" id="menu" aria-label="Toggle menu">☰</button>
+</nav>
+
+<header class="hero" id="home">
+ <div class="hero-content">
+  <div class="eyebrow">✦ WELCOME TO SKY LIBRARY</div>
+  <h1>Your Focus.<br>Your Space.<br><span>Your Future.</span></h1>
+  <p class="hero-description">
+   A thoughtfully equipped self-study environment where
+   ambitious minds can focus, learn and move closer
+   to their dreams. Your journey starts here.
+  </p>
+  <div class="actions">
+   <a class="btn btn-primary" href="#facilities">EXPLORE FACILITIES ↗</a>
+   <a class="btn btn-outline" href="#location">FIND OUR LOCATION</a>
+  </div>
+ </div>
+ <div class="hero-bottom">
+  <span>SANKAT MOCHAN · VARANASI</span>
+  <span>OPEN 24 HOURS · 7 DAYS</span>
+ </div>
+</header>
+
+<section class="about" id="about">
+ <div class="about-image reveal">
+  <img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=1000&q=85" alt="Modern library interior">
+  <div class="about-tag">FOCUS IS EVERYTHING.</div>
+ </div>
+ <div class="about-content reveal">
+  <div class="label">ABOUT SKY LIBRARY</div>
+  <h2 class="heading">A Better Space<br>For <span>Big Dreams.</span></h2>
+  <p>
+   SKY Library and Self Study Hall offers a dedicated
+   study environment in the Sankat Mochan area of Varanasi.
+  </p>
+  <p>
+   From personal chairs and desks to very high-speed
+   internet, comfortable seating and a full AC hall,
+   the library lists facilities designed around student needs.
+  </p>
+  <div class="about-points">
+   <div class="point"><strong>24/7 Access</strong><small>Open all day, every day</small></div>
+   <div class="point"><strong>Personal Space</strong><small>Individual chair and desk</small></div>
+   <div class="point"><strong>High Speed Internet</strong><small>Stay connected</small></div>
+   <div class="point"><strong>Student Friendly</strong><small>Focus on your goals</small></div>
+  </div>
+ </div>
+</section>
+
+<div class="stats reveal">
+ <div class="stat"><h3>24/7</h3><p>OPEN ALL WEEK</p></div>
+ <div class="stat"><h3>4.7★</h3><p>GOOGLE RATING</p></div>
+ <div class="stat"><h3>203</h3><p>GOOGLE REVIEWS</p></div>
+ <div class="stat"><h3>AC</h3><p>FULL AC HALL</p></div>
+</div>
+
+<section class="facilities" id="facilities">
+ <div class="facility-heading reveal">
+  <div>
+   <div class="label">EVERYTHING YOU NEED</div>
+   <h2 class="heading">Facilities That<br><span>Make A Difference.</span></h2>
+  </div>
+  <p class="description">A wide range of facilities listed by SKY Library to support a comfortable study experience.</p>
+ </div>
+
+ <div class="facility-grid">
+  <div class="facility-card reveal">
+   <span class="facility-icon">🌐</span>
+   <h3>Very High-Speed Internet</h3>
+   <p>Fast internet access for online learning and digital resources.</p>
+  </div>
+  <div class="facility-card reveal">
+   <span class="facility-icon">❄️</span>
+   <h3>Full AC Hall</h3>
+   <p>Air-conditioned hall for a comfortable study environment.</p>
+  </div>
+  <div class="facility-card reveal">
+   <span class="facility-icon">🪑</span>
+   <h3>Personal Chair & Desk</h3>
+   <p>Dedicated personal chair and desk for individual study.</p>
+  </div>
+  <div class="facility-card reveal">
+   <span class="facility-icon">🔐</span>
+   <h3>Locker Facility</h3>
+   <p>Locker facility for keeping personal belongings.</p>
+  </div>
+  <div class="facility-card reveal">
+   <span class="facility-icon">📚</span>
+   <h3>Book Rentals</h3>
+   <p>Book rental service for reading and learning needs.</p>
+  </div>
+  <div class="facility-card reveal">
+   <span class="facility-icon">💻</span>
+   <h3>Computer & Internet</h3>
+   <p>Computer and internet access facility.</p>
+  </div>
+  <div class="facility-card reveal">
+   <span class="facility-icon">📰</span>
+   <h3>Daily Newspapers</h3>
+   <p>Hindi and English newspapers for staying informed.</p>
+  </div>
+  <div class="facility-card reveal">
+   <span class="facility-icon">🗒️</span>
+   <h3>Notebook Facility</h3>
+   <p>Notebook availability as listed by the library.</p>
+  </div>
+  <div class="facility-card reveal">
+   <span class="facility-icon">🚗</span>
+   <h3>Safe Parking</h3>
+   <p>Parking facility with CCTV surveillance as listed.</p>
+  </div>
+  <div class="facility-card reveal">
+   <span class="facility-icon">💧</span>
+   <h3>RO Water Cooler</h3>
+   <p>RO drinking water and water cooler facility.</p>
+  </div>
+  <div class="facility-card reveal">
+   <span class="facility-icon">🤫</span>
+   <h3>Peaceful Environment</h3>
+   <p>A peaceful atmosphere to concentrate on your studies.</p>
+  </div>
+  <div class="facility-card reveal">
+   <span class="facility-icon">🕒</span>
+   <h3>24-Hour Availability</h3>
+   <p>Open around the clock, seven days a week.</p>
+  </div>
+ </div>
+</section>
+
+<section id="gallery">
+ <div class="gallery-heading reveal">
+  <div class="label">A LOOK INSIDE</div>
+  <h2 class="heading">Space To Focus.<br><span>Room To Grow.</span></h2>
+  <p class="description">A visual preview of the study atmosphere.</p>
+ </div>
+ <div class="gallery-grid reveal">
+  <img class="tall" src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=85" alt="Modern workspace">
+  <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=700&q=85" alt="Books">
+  <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=700&q=85" alt="Library shelves">
+  <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=700&q=85" alt="Study books">
+  <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=700&q=85" alt="Reading area">
+ </div>
+ <p class="gallery-note">Illustrative photographs. Replace with actual SKY Library photos before publishing.</p>
+</section>
+
+<section class="experience">
+ <div class="reveal">
+  <div class="label">BUILT AROUND YOUR NEEDS</div>
+  <h2 class="heading">Study Better.<br><span>Feel Better.</span></h2>
+  <p class="description">
+   From your personal study setup to everyday essentials,
+   SKY Library lists practical facilities that support
+   your learning routine.
+  </p>
+  <div class="experience-points">
+   <div class="exp-item"><span>✓</span><div><strong>Personal Study Setup</strong><small>Personal chair and desk</small></div></div>
+   <div class="exp-item"><span>✓</span><div><strong>Digital Connectivity</strong><small>High-speed internet and computer access</small></div></div>
+   <div class="exp-item"><span>✓</span><div><strong>Everyday Convenience</strong><small>Lockers, newspapers and RO water</small></div></div>
+   <div class="exp-item"><span>✓</span><div><strong>Open 24 Hours</strong><small>Access throughout the week</small></div></div>
+  </div>
+ </div>
+ <img class="reveal" src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1000&q=85" alt="Modern desk and workspace">
+</section>
+
+<section class="reviews" id="reviews">
+ <div class="review-heading reveal">
+  <div>
+   <div class="label">WHAT PEOPLE SAY</div>
+   <h2 class="heading">A Community<br>That <span>Believes.</span></h2>
+  </div>
+  <div class="rating">4.7 ★<small>203 Google reviews</small></div>
+ </div>
+ <div class="review-grid">
+  <div class="review-card reveal">
+   <div class="stars">★★★★★</div>
+   <h3>Positive Experiences</h3>
+   <p>Discover a study environment designed around student needs and learning.</p>
+   <small>SKY LIBRARY · REVIEW HIGHLIGHT</small>
+  </div>
+  <div class="review-card reveal">
+   <div class="stars">★★★★★</div>
+   <h3>Study With Comfort</h3>
+   <p>Explore the facilities and discover a dedicated place for your studies.</p>
+   <small>SKY LIBRARY · REVIEW HIGHLIGHT</small>
+  </div>
+  <div class="review-card reveal">
+   <div class="stars">★★★★★</div>
+   <h3>Keep Moving Forward</h3>
+   <p>A place to dedicate time to learning and your personal goals.</p>
+   <small>SKY LIBRARY · REVIEW HIGHLIGHT</small>
+  </div>
+ </div>
+ <p style="font-size:10px;color:var(--muted);margin-top:17px">These are descriptive highlights, not direct customer quotations.</p>
+</section>
+
+<section class="location" id="location">
+ <div class="reveal">
+  <div class="label">VISIT SKY LIBRARY</div>
+  <h2 class="heading">Find Your<br><span>Study Space.</span></h2>
+  <p class="description">Located near Sankat Mochan Mandir, Varanasi.</p>
+  <div class="details">
+   <div class="detail">
+    <div class="detail-icon">📍</div>
+    <div><strong>ADDRESS</strong><p>Anand, Maurya Bhawan, B36/4-2,<br>Sankat Mochan Rd, near Sankat Mochan Mandir,<br>Saket Nagar Colony, Varanasi, UP 221005</p></div>
+   </div>
+   <div class="detail">
+    <div class="detail-icon">☎</div>
+    <div><strong>PHONE</strong><p>097213 03797</p></div>
+   </div>
+   <div class="detail">
+    <div class="detail-icon">◷</div>
+    <div><strong>OPENING HOURS</strong><p>Open 24 hours · Every day</p></div>
+   </div>
+   <div class="detail">
+    <div class="detail-icon">★</div>
+    <div><strong>GOOGLE RATING</strong><p>4.7 / 5 · 203 reviews</p></div>
+   </div>
+  </div>
+  <div class="actions" style="margin-top:27px">
+   <a class="btn btn-primary" href="tel:09721303797">CALL NOW ↗</a>
+   <a class="btn btn-outline" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=SKY+LIBRARY+and+Self+Study+Hall+Sankat+Mochan+Varanasi">GET DIRECTIONS ↗</a>
+  </div>
+ </div>
+ <div class="reveal">
+  <iframe class="map" title="SKY Library Varanasi location" loading="lazy"
+   src="https://maps.google.com/maps?q=SKY%20LIBRARY%20and%20Self%20Study%20Hall%2C%20Sankat%20Mochan%20Road%2C%20Varanasi&t=&z=15&ie=UTF8&iwloc=&output=embed"></iframe>
+ </div>
+</section>
+
+<section class="cta">
+ <div class="label">YOUR FUTURE STARTS WITH FOCUS</div>
+ <h2 class="heading">Make Your Time<br><span>Count.</span></h2>
+ <p>Discover a space designed to support your study journey.</p>
+ <a href="tel:09721303797" class="btn btn-primary">CONNECT WITH SKY LIBRARY ↗</a>
+</section>
+
+<footer>
+ <div>
+  <div class="footer-logo">SKY<span>.</span> LIBRARY</div>
+  <p>SELF STUDY HALL · VARANASI</p>
+ </div>
+ <p>Sankat Mochan Road, Varanasi, Uttar Pradesh 221005<br>© 2027 SKY Library. All Rights Reserved.</p>
+ <a href="#home" style="color:var(--cyan);font-size:11px">BACK TO TOP ↑</a>
+</footer>
+
+<script>
+window.addEventListener("load",()=>{
+ setTimeout(()=>document.getElementById("loader").classList.add("hide"),800);
+});
+
+const menu=document.getElementById("menu");
+const links=document.getElementById("navLinks");
+
+menu.addEventListener("click",()=>{
+ links.classList.toggle("active");
+ menu.textContent=links.classList.contains("active")?"✕":"☰";
+});
+
+links.querySelectorAll("a").forEach(link=>{
+ link.addEventListener("click",()=>{
+  links.classList.remove("active");
+  menu.textContent="☰";
+ });
+});
+
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add("visible");
+   observer.unobserve(entry.target);
+  }
+ });
+},{threshold:.12});
+
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+</script>
+
+</body>
+</html>
